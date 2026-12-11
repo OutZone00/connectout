@@ -10,5 +10,6 @@ __pycache__/
 .vercel/
 *.log
 .cloudflared.log
+.connectout-phone.lock
 playwright-report/
 test-results/

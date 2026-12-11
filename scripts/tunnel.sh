@@ -4,6 +4,12 @@ set -Eeuo pipefail
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+exec 9>"$ROOT_DIR/.connectout-phone.lock"
+if ! flock -n 9; then
+  echo "ConnectOut phone mode is already running. Stop the existing npm run phone process before starting another." >&2
+  exit 1
+fi
+
 ENV_FILE="$ROOT_DIR/.env"
 LOCAL_ENV_FILE="$ROOT_DIR/.env.local"
 SERVER_LOG="$ROOT_DIR/.connectout-server.log"
@@ -118,13 +124,13 @@ restart_app_with_url() {
   fi
 
   for _ in $(seq 1 60); do
-    if curl --fail --silent --show-error "http://${TUNNEL_TARGET_HOST}:${PORT}/health" >/dev/null 2>&1; then
-      return
-    fi
     if [[ "$APP_MODE" == "local" ]] && ! kill -0 "$SERVER_PID" 2>/dev/null; then
       cat "$SERVER_LOG" >&2
       echo "The ConnectOut server exited after receiving the public URL." >&2
       exit 1
+    fi
+    if curl --fail --silent --show-error "http://${TUNNEL_TARGET_HOST}:${PORT}/health" >/dev/null 2>&1; then
+      return
     fi
     sleep 0.5
   done
@@ -208,18 +214,24 @@ else
   echo "Direct mode needs reachable DATABASE_URL and REDIS_URL values in .env or .env.local."
 fi
 
+if [[ "$APP_MODE" == "local" ]] && curl --fail --silent --show-error \
+  "http://${TUNNEL_TARGET_HOST}:${PORT}/health" >/dev/null 2>&1; then
+  echo "A ConnectOut server is already responding on port $PORT. Stop the existing app before starting phone mode." >&2
+  exit 1
+fi
+
 start_app
 echo "Waiting for the real ConnectOut server..."
 ready=0
 for _ in $(seq 1 60); do
-  if curl --fail --silent --show-error "http://${TUNNEL_TARGET_HOST}:${PORT}/health" >/dev/null 2>&1; then
-    ready=1
-    break
-  fi
   if [[ "$APP_MODE" == "local" ]] && ! kill -0 "$SERVER_PID" 2>/dev/null; then
     cat "$SERVER_LOG" >&2
     echo "The ConnectOut server exited before becoming healthy." >&2
     exit 1
+  fi
+  if curl --fail --silent --show-error "http://${TUNNEL_TARGET_HOST}:${PORT}/health" >/dev/null 2>&1; then
+    ready=1
+    break
   fi
   sleep 0.5
 done
