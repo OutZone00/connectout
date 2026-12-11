@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "fluid": true,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/[...route].ts": {
+      "includeFiles": "server/migrations/**/*.sql",
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [
+    { "source": "/health", "destination": "/api/health" },
+    { "source": "/ws", "destination": "/api/ws" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

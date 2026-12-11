@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  --background: 222 29% 7%;
+  --foreground: 210 25% 94%;
+  --card: 220 23% 10%;
+  --card-foreground: 210 25% 94%;
+  --primary: 169 68% 58%;
+  --primary-foreground: 222 29% 7%;
+  --secondary: 220 20% 14%;
+  --muted: 221 18% 15%;
+  --muted-foreground: 216 12% 61%;
+  --border: 220 17% 19%;
+  --ring: 169 68% 58%;
+}
+
+:root.light {
+  color-scheme: light;
+  --background: 210 25% 97%;
+  --foreground: 222 28% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 28% 12%;
+  --primary: 171 73% 34%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 214 23% 92%;
+  --muted: 214 23% 93%;
+  --muted-foreground: 218 11% 42%;
+  --border: 214 18% 85%;
+  --ring: 171 73% 34%;
+}
+
+* { border-color: hsl(var(--border)); }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 70% -12%, rgba(52, 124, 127, .12), transparent 36rem),
+    hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+::selection { background: rgba(72, 224, 204, .28); }
+:focus-visible { outline: 2px solid #48e0cc; outline-offset: 3px; }
+
+.glass {
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  backdrop-filter: blur(18px);
+}
+.light .glass {
+  background: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.68));
+}
+.dot-grid {
+  background-image: radial-gradient(rgba(147, 168, 186, .24) .8px, transparent .8px);
+  background-size: 19px 19px;
+}
+.quiet-scrollbar::-webkit-scrollbar { width: 7px; height: 7px; }
+.quiet-scrollbar::-webkit-scrollbar-thumb { background: rgba(148,163,184,.22); border-radius: 9px; }
+.qr-grid {
+  background:
+    linear-gradient(90deg, #0d141b 12px, transparent 1%) center / 24px 24px,
+    linear-gradient(#0d141b 12px, transparent 1%) center / 24px 24px,
+    #f6f7f4;
+  image-rendering: pixelated;
+}
+.light .qr-grid {
+  background:
+    linear-gradient(90deg, #0d141b 12px, transparent 1%) center / 24px 24px,
+    linear-gradient(#0d141b 12px, transparent 1%) center / 24px 24px,
+    #f6f7f4;
+}
+@keyframes soft-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(72,224,204,.2); }
+  50% { box-shadow: 0 0 0 9px rgba(72,224,204,0); }
+}
+@keyframes check-in {
+  from { transform: scale(.7); opacity: .3; }
+  to { transform: scale(1); opacity: 1; }
+}
+.pulse-soft { animation: soft-pulse 2s ease-out infinite; }
+.check-in { animation: check-in .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

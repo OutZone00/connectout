@@ -1,0 +1,48 @@
+name: Pairing E2E
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pairing:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: connectout
+          POSTGRES_USER: connectout
+          POSTGRES_PASSWORD: connectout
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U connectout -d connectout"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: 4173
+      PUBLIC_BASE_URL: http://127.0.0.1:4173
+      DATABASE_URL: postgresql://connectout:connectout@127.0.0.1:5432/connectout
+      REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

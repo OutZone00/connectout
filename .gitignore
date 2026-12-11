@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-server/
+*.tsbuildinfo
+__pycache__/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+.vercel/
+*.log
+.cloudflared.log
+playwright-report/
+test-results/
