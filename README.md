@@ -21,6 +21,13 @@ docker compose up -d --build
 
 Open the app at `http://127.0.0.1:4173`. The server binds to `0.0.0.0` inside its container; Compose publishes the local development port only on the host loopback interface.
 
+## GitHub Pages preview
+
+The GitHub Pages workflow publishes a static preview at
+`https://outzone00.github.io/connectout/` after a push to `main`. The preview
+does not include the Fastify API, PostgreSQL, or Redis, so pairing and other
+server-backed features will be unavailable. The published site is public.
+
 ## Pair with a real phone
 
 On Fedora or another Linux host:

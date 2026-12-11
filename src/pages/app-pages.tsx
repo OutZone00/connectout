@@ -243,7 +243,7 @@ export function CompanionPage() {
         phoneName: deviceName.trim() || "Phone",
       });
       setCode("");
-      window.history.replaceState({}, "", "/companion");
+      window.history.replaceState({}, "", `${import.meta.env.BASE_URL}companion`);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not claim this pairing code.");
     } finally {

@@ -71,7 +71,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         if (!active) return;
         setSessionReady(true);
         await refreshDevices();
-        const storageKey = window.location.pathname === "/companion"
+        const storageKey = window.location.pathname === `${import.meta.env.BASE_URL}companion`
           ? "connectout.phone-device-id"
           : "connectout.desktop-device-id";
         const deviceId = localStorage.getItem(storageKey);

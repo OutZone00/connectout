@@ -2,14 +2,14 @@
   "name": "ConnectOut Phone Companion",
   "short_name": "ConnectOut",
   "description": "Pair this phone browser with the ConnectOut desktop dashboard.",
-  "start_url": "/companion",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#090d14",
   "theme_color": "#090d14",
   "icons": [
     {
-      "src": "/connectout.svg",
+      "src": "./connectout.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

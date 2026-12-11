@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css";
 
-if ("serviceWorker" in navigator && window.isSecureContext) {
+if (import.meta.env.MODE !== "github-pages" && "serviceWorker" in navigator && window.isSecureContext) {
   void navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
     console.error("Could not register the ConnectOut offline shell.", error);
   });
@@ -12,7 +12,7 @@ if ("serviceWorker" in navigator && window.isSecureContext) {
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </React.StrictMode>,

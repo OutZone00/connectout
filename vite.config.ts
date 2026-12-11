@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
+  const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1] || "connectout";
+  const base = mode === "github-pages" ? `/${repositoryName}/` : "/";
   const host = env.HOST?.trim() || "0.0.0.0";
   const port = env.PORT?.trim() ? Number(env.PORT) : undefined;
 
@@ -49,6 +51,7 @@ export default defineConfig(({ mode }) => {
   };
 
   return {
+    base,
     plugins: [react()],
     define: {
       "import.meta.env.PUBLIC_BASE_URL": JSON.stringify(publicBaseUrl),
