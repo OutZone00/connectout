@@ -34,6 +34,7 @@ interface PairingRow {
   id: string;
   user_id: string;
   host_device_id: string;
+  host_session_id: string | null;
   code: string;
   token_hash: string;
   host_public_key: string;
@@ -316,9 +317,9 @@ app.post("/api/pairings", async (request, reply) => {
   try {
     await pool.query(
       `INSERT INTO pairing_sessions
-       (id, user_id, host_device_id, code, token_hash, host_public_key, status, expires_at)
-       VALUES ($1, $2, $3, $4, $5, $6, 'waiting', $7)`,
-      [id, session.user_id, deviceId, code, hash(token), publicKey, expiresAt],
+       (id, user_id, host_device_id, host_session_id, code, token_hash, host_public_key, status, expires_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'waiting', $8)`,
+      [id, session.user_id, deviceId, session.id, code, hash(token), publicKey, expiresAt],
     );
   } catch (error) {
     await redis.del(`pairing:code:${code}`, `pairing:token:${token}`);
@@ -362,7 +363,7 @@ app.post("/api/pairings/claim", {
       await client.query("ROLLBACK");
       return reply.code(409).send({ error: "This pairing session is no longer available. Ask the desktop to create a new code." });
     }
-    if (pairing.user_id === session.user_id) {
+    if (pairing.host_session_id === session.id) {
       await client.query("ROLLBACK");
       return reply.code(400).send({ error: "Open the code on a different device or browser profile." });
     }
