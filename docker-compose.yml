@@ -34,7 +34,7 @@ services:
       HOST: 0.0.0.0
       PORT: ${PORT:-4173}
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-connectout}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-connectout}
+      DATABASE_URL: ${SUPABASE_DATABASE_URL:-postgresql://${POSTGRES_USER:-connectout}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-connectout}}
       REDIS_URL: redis://redis:6379
       PAIRING_TTL_SECONDS: ${PAIRING_TTL_SECONDS:-180}
       SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}

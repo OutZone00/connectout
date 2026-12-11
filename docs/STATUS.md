@@ -13,6 +13,7 @@
 - The phone companion has a web manifest, offline shell and `getUserMedia` QR scanner. Camera access is user-initiated.
 - Non-pairing dashboard screens show “Coming soon” or explicit browser/platform limits. Seeded mock data and simulated success feeds were removed.
 - `docker-compose.yml` and `Dockerfile` provide the app, PostgreSQL and Redis for local pairing development. `npm run phone` starts the built server and a temporary HTTPS Cloudflare Quick Tunnel; it retries DNS propagation and restarts the server with the generated public origin.
+- Docker Compose can be configured to use a Supabase Transaction Pooler URL via `SUPABASE_DATABASE_URL`; local PostgreSQL remains the default.
 - Vercel configuration now targets a Node.js function with SPA/API rewrites, Fluid Compute, a packaged Fastify WebSocket server, and Redis Pub/Sub for cross-instance device events. PostgreSQL migrations serialize with a transaction advisory lock, and the function uses a one-connection pool.
 
 ## Verification evidence
@@ -23,6 +24,7 @@
 - Public pairing E2E through the localhost.run fallback: failed 0/2; both tests exceeded 30 seconds, and the provider logged up to 50 seconds of request throttling. The tunnel script now keeps Cloudflare when DoH confirms the hostname and checks public health through DoH instead of switching to the throttled provider. Current Cloudflare `/health` and `/api/config` both returned 200/valid configuration through DoH; this host's browser/system resolver reports `ERR_NAME_NOT_RESOLVED`, so public browser E2E and real-phone pairing remain unverified.
 - No real physical phone or iOS Safari has been tested yet.
 - Vercel deployment, Supabase connectivity, cross-instance Redis Pub/Sub, and WebSocket behavior on Vercel are not verified: no linked Vercel project or provider credentials are available. Follow [VERCEL.md](./VERCEL.md) to provision and deploy.
+- No Supabase project is configured yet, so the application still uses local PostgreSQL. Follow [SUPABASE.md](./SUPABASE.md) to connect a project; do not claim Supabase connectivity until `/health` confirms it.
 
 ## Partial or not implemented
 
